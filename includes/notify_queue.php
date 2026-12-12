@@ -1366,6 +1366,8 @@ function process_device_notifications(int|string $pid, int|string $max_records, 
 					$output = [];
 					$return = 0;
 
+					thold_clear_environ();
+
 					if (cacti_sizeof($environment)) {
 						foreach ($environment as $e) {
 							putenv($e);
@@ -1530,6 +1532,8 @@ function process_non_device_notifications(int|string $pid, int|string $max_recor
 
 					$output = [];
 					$return = 0;
+
+					thold_clear_environ();
 
 					if (cacti_sizeof($environment)) {
 						foreach ($environment as $e) {
