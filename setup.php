@@ -917,8 +917,8 @@ function thold_device_action_execute(?string $action): ?string {
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
-	// Without a POST, Cacti has not checked the CSRF token.
-	if (!thold_request_is_post()) {
+	// Without a POST, Cacti has not checked the CSRF token. Creating thresholds needs their realm.
+	if (!thold_request_is_post() || !api_user_realm_auth('thold.php')) {
 		return $action;
 	}
 
@@ -979,7 +979,7 @@ function thold_api_device_new(?array $save): ?array {
 function thold_device_action_prepare(?array $save): ?array {
 	global $host_list;
 
-	if ($save === null || $save['drp_action'] != 'thold') {
+	if ($save === null || $save['drp_action'] != 'thold' || !api_user_realm_auth('thold.php')) {
 		return $save;
 	}
 
@@ -1008,7 +1008,9 @@ function thold_device_action_array(mixed $device_action_array): array {
 		$device_action_array = [];
 	}
 
-	$device_action_array['thold'] = 'Apply Thresholds';
+	if (api_user_realm_auth('thold.php')) {
+		$device_action_array['thold'] = 'Apply Thresholds';
+	}
 
 	return $device_action_array;
 }
@@ -1259,8 +1261,8 @@ function thold_data_source_action_execute(?string $action): ?string {
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
-	// Without a POST, Cacti has not checked the CSRF token.
-	if ($action == 'plugin_thold_create' && thold_request_is_post()) {
+	// Without a POST, Cacti has not checked the CSRF token. Creating thresholds needs their realm.
+	if ($action == 'plugin_thold_create' && thold_request_is_post() && api_user_realm_auth('thold.php')) {
 		$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
 
 		if ($selected_items != false) {
@@ -1333,7 +1335,7 @@ function thold_data_source_action_execute(?string $action): ?string {
 function thold_data_source_action_prepare(?array $save): ?array {
 	global $config;
 
-	if ($save['drp_action'] == 'plugin_thold_create') {
+	if ($save['drp_action'] == 'plugin_thold_create' && api_user_realm_auth('thold.php')) {
 		/* get the valid thold templates
 		 * remove those hosts that do not have any valid templates
 		 */
@@ -1441,7 +1443,9 @@ function thold_data_source_action_array(mixed $action): array {
 		$action = [];
 	}
 
-	$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
+	if (api_user_realm_auth('thold.php')) {
+		$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
+	}
 
 	return $action;
 }
@@ -1471,8 +1475,8 @@ function thold_graphs_action_execute(?string $action): ?string {
 
 	include_once($config['base_path'] . '/plugins/thold/includes/functions.php');
 
-	// Without a POST, Cacti has not checked the CSRF token.
-	if ($action == 'plugin_thold_create' && thold_request_is_post()) {
+	// Without a POST, Cacti has not checked the CSRF token. Creating thresholds needs their realm.
+	if ($action == 'plugin_thold_create' && thold_request_is_post() && api_user_realm_auth('thold.php')) {
 		$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
 
 		if ($selected_items != false) {
@@ -1544,7 +1548,7 @@ function thold_graphs_action_execute(?string $action): ?string {
 function thold_graphs_action_prepare(?array $save): ?array {
 	global $config;
 
-	if ($save['drp_action'] == 'plugin_thold_create') {
+	if ($save['drp_action'] == 'plugin_thold_create' && api_user_realm_auth('thold.php')) {
 		/* get the valid thold templates
 		 * remove those hosts that do not have any valid templates
 		 */
@@ -1657,7 +1661,9 @@ function thold_graphs_action_array(mixed $action): array {
 		$action = [];
 	}
 
-	$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
+	if (api_user_realm_auth('thold.php')) {
+		$action['plugin_thold_create'] = __('Create Threshold from Template', 'thold');
+	}
 
 	return $action;
 }
