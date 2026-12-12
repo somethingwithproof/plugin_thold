@@ -40,6 +40,7 @@
 			<file>includes/arrays.php</file>
 			<file>includes/baseline.php</file>
 			<file>includes/constants.php</file>
+			<file>includes/database.php</file>
 			<file>includes/display.php</file>
 			<file>includes/evaluate.php</file>
 			<file>includes/evaluate_baseline.php</file>
