@@ -45,6 +45,28 @@ jobs:
       plugin_dir: thold
       tools_ref: e22a776cb7e18d7da8976ed64fef0d061b6d25d3
       cacti_ref: 1.2.x
+      # Entry points and hook files the unit process cannot load, as listed in
+      # tests/bin/patch-coverage.php; keep the two lists in step.
+      coverage_unmeasured: |
+        includes/database.php
+        includes/settings.php
+        includes/tab.php
+        notify_queue.php
+        thold_notify.php
+        thold_process.php
+        thold_daemon.php
+        poller_thold.php
+        thold.php
+        thold_graph.php
+        thold_templates.php
+        notify_lists.php
+        cli/import.php
+        cli/thresholds.php
+        cli/upgrade.php
+        cli/apply_realms.php
+        cli/upgrade_legacy.php
+        cli/index.php
+        docs/index.php
       plugin_checks: |
         php tests/bin/validate-manifest.php
 
